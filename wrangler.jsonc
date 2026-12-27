@@ -3,7 +3,7 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "opennelson", "database_id": "PASTE_DATABASE_ID" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "opennelson", "database_id": "536977aa-b873-4f2f-84b8-eb8c6dba630b" }],
   "triggers": { "crons": ["17 */6 * * *"] },
   "vars": { "SITE": "https://opennelson.org", "FROM": "Open Nelson <news@opennelson.org>", "CONTACT": "opennelson@proton.me" }
 }
