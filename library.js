@@ -1,0 +1,4 @@
+(async()=>{const box=document.getElementById('lib');if(!box)return;const rows=[];
+try{for(let page=1;page<=20;page++){const r=await fetch('https://nelsoncountyky.gov/wp-json/wp/v2/media?mime_type=application/pdf&per_page=100&orderby=date&_fields=source_url,title,date&page='+page);if(!r.ok)break;const j=await r.json();rows.push(...j);if(j.length<100)break}}catch(e){}
+if(!rows.length)return;const d=document.createElement('textarea');
+box.replaceChildren(...rows.map(x=>{const p=document.createElement('p'),a=document.createElement('a');d.innerHTML=x.title.rendered;a.href=x.source_url;a.textContent=d.value;a.target='_blank';a.rel='noopener';p.append(a,' · '+x.date.slice(0,10));return p}))})();

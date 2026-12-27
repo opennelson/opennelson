@@ -27,4 +27,3 @@ document.getElementById('find').onsubmit=async e=>{
   }catch(x){say('Search failed. Try again in a moment.')}
 };
 function fill(v){const f=document.getElementById('report');for(const k in v)f.elements[k].value=v[k]}
-fetch('/api/reports').then(r=>r.json()).then(list=>list.forEach(r=>{const d=document.createElement('div');d.textContent=`${r.type}: ${r.road} (${r.status})`;L.circleMarker([r.lat,r.lng],{radius:8,color:r.status==='fixed'?'#5ED8C4':'#FCBA45',fillOpacity:.8}).bindPopup(d).addTo(map)})).catch(()=>{});
